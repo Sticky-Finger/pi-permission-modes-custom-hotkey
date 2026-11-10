@@ -1,8 +1,8 @@
 # 快捷键冲突检测区分修饰键顺序（同一物理键可被注册两次）
 
-> 状态：**已知，暂不修复**
+> 状态：**修复中**（计划待审阅）
 > 记录日期：2026-11-10 02:51:56（UTC）
-> 关联：可配置快捷键（[20260829-2239-configurable-shortcuts.md](../plan/20260829-2239-configurable-shortcuts.md)）、反向模式循环（[20261109-1301-reverse-mode-cycle.md](../plan/20261109-1301-reverse-mode-cycle.md)）
+> 关联：可配置快捷键（[20260829-2239-configurable-shortcuts.md](../plan/20260829-2239-configurable-shortcuts.md)）、反向模式循环（[20261109-1301-reverse-mode-cycle.md](../plan/20261109-1301-reverse-mode-cycle.md)）、修复计划（[20261110-025747-shortcut-modifier-order-clash.md](../plan/20261110-025747-shortcut-modifier-order-clash.md)）
 
 ## 问题
 
@@ -41,7 +41,9 @@ kitty CSI-u      ESC[120;7u   → ctrl+alt+x: true, alt+ctrl+x: true
 
 当前用户本机配置 `"cycleModeReverse": "alt+ctrl+x"` 与 `"cycleMode": "alt+x"` 不冲突，只是显示顺序为 `Alt+Ctrl+X`，功能正常。
 
-## 修复方向（未排期）
+## 修复方向（已排期）
+
+> 修复计划：[20261110-025747-shortcut-modifier-order-clash.md](../plan/20261110-025747-shortcut-modifier-order-clash.md)
 
 - 在注册前把键规范化为固定顺序（如 `ctrl → alt → shift → super → 主键`），冲突检测、`isUnsafeShortcutKey()` 判定与显示统一使用规范化结果；
 - 顺带统一 `/mode-hotkeys` 与页脚的显示顺序，避免同义写法显示不一致；
