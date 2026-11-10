@@ -17,7 +17,7 @@
   - 状态：⏸ 已知，暂不修（2026-11-07）
 
 - [ ] [Fix] 快捷键冲突检测区分修饰键顺序（`ctrl+alt+x` 与 `alt+ctrl+x` 是同一物理键，却会被双双注册）
-  - 详情：[docs/issues/20261109-shortcut-modifier-order-clash.md](issues/20261109-shortcut-modifier-order-clash.md)
+  - 详情：[docs/issues/20261110-025156-shortcut-modifier-order-clash.md](issues/20261110-025156-shortcut-modifier-order-clash.md)
   - 状态：⏸ 已知，暂不修（2026-11-09）
 
 ## 已完成

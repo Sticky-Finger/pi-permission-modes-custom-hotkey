@@ -1,7 +1,7 @@
 # 快捷键冲突检测区分修饰键顺序（同一物理键可被注册两次）
 
 > 状态：**已知，暂不修复**
-> 记录日期：2026-11-09
+> 记录日期：2026-11-10 02:51:56（UTC）
 > 关联：可配置快捷键（[20260829-2239-configurable-shortcuts.md](../plan/20260829-2239-configurable-shortcuts.md)）、反向模式循环（[20261109-1301-reverse-mode-cycle.md](../plan/20261109-1301-reverse-mode-cycle.md)）
 
 ## 问题
