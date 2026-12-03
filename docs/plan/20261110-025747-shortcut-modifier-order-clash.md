@@ -1,9 +1,17 @@
 # 快捷键冲突检测按 pi 的语义比较（修饰键顺序无关）
 
-> 状态：**待审阅**（审阅通过后才会开始编码实现）
+> 状态：**已搁置**（2026-12-03 用户决定暂缓；为实现本计划而写的代码已全部废弃，工作区回到提交 `f163994` 的状态；本文档仅作记录）
 > 日期：2026-11-10 02:57:47（UTC）
 > 计划分支：`fix/shortcut-modifier-order-clash`（自 `fix/wrap-around-selector` 最新提交 `f163994` 切出）
 > 关联 issue：[docs/issues/20261110-025156-shortcut-modifier-order-clash.md](../issues/20261110-025156-shortcut-modifier-order-clash.md)
+> 调研报告：[docs/reports/20261203-081327-pi-keybinding-duplicate-shortcuts.md](../reports/20261203-081327-pi-keybinding-duplicate-shortcuts.md)
+
+## 搁置记录（2026-12-03）
+
+- **代码全部废弃**：`config.ts` / `index.ts` / `config.test.ts` / `index.test.ts` / `dist/index.js` / `README.md` / `CHANGELOG.md` 均通过 `git restore --source=HEAD` 回到 `f163994`，`npm test` 回到 418 个测试全绿基线，`dist/index.js` 与源码一致。
+- **曾完成到什么程度**：实现了 `canonicalizeShortcutKey()`（`ctrl → alt → shift → super → 主键`）+ 冲突检测/显示统一，429 个测试全绿，`dist` 重建通过三道门禁。
+- **搁置原因**：后续调研发现 pi 本体的键 id 语义在 0.84.4 与 1.5.1 之间发生变更（前缀剥离、重复修饰键非法、`+` 主键合法、功能键可带修饰），且 pi 未公开任何可复用的规范化/校验 API，插件侧实现无法做到「与软件本体一致」。
+- **重启时的方向**（已写入 issue 文档）：解析模型照拄 pi 1.5.1 `parseKeyId`、主键白名单用 `Object.values(Key)`、规范顺序用 `parseKey()` 的 `shift → ctrl → alt → super`、非法键给 `refused (unknown key)`。
 
 ## 0. 一页看懂
 
@@ -88,4 +96,4 @@
 - **可能新增冲突警告**：配置里存在 `ctrl+ctrl+x` 之类重复修饰键的写法时，规范化后会与 `ctrl+x` 判为同键并触发警告；属预期，README 说明即可。
 - **退化写法**：`alt+ctrl`（末段本身是修饰键名）在 pi 里等价于「主键 `ctrl` + alt + ctrl 修饰」。按 pi 语义照抄即可，不额外特殊处理；该写法本身无实用价值，README 不宣传。
 - **测试断言可能依赖原文**：现有断言（`alt+shift+x`、`shift+tab`）恰好都是规范顺序，预期无需改动；若出现依赖「非规范顺序原样保留」的断言，应按新语义更新并在 CHANGELOG/TODO 里说明。
-- **分支上的未提交改动**：本分支从 `fix/wrap-around-selector` 切出时带着上一轮 issue 文档改名的未提交改动（`docs/issues/20261110-025156-*.md` 重命名 + `docs/TODO.md` 链接同步），将随本需求的提交一起进入提交链。
+- **分支上的未提交改动**：本分支从 `fix/wrap-around-selector` 切出时带着上一轮 issue 文档改名的未提交改动（`docs/issues/20261110-025156-*.md` 重命名 + `docs/TODO.md` 链接同步）；该改名后来已进入提交 `f163994`，与本计划的废弃无关。

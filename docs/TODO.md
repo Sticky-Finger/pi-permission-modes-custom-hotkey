@@ -6,10 +6,7 @@
 
 ## 进行中
 
-- [ ] [Fix] 快捷键冲突检测区分修饰键顺序（`ctrl+alt+x` 与 `alt+ctrl+x` 是同一物理键，却会被双双注册）
-  - 实现计划：[docs/plan/20261110-025747-shortcut-modifier-order-clash.md](plan/20261110-025747-shortcut-modifier-order-clash.md)
-  - 分支：`fix/shortcut-modifier-order-clash`（自 `fix/wrap-around-selector` 最新提交 `f163994` 切出）
-  - 状态：📋 计划待审阅
+（暂无）
 
 ## 已知问题（Bug）
 
@@ -18,6 +15,11 @@
 - [ ] [Fix] 未对 powershell 工具做权限适配
   - 详情：[docs/issues/20261107-powershell-not-gated.md](issues/20261107-powershell-not-gated.md)
   - 状态：⏸ 已知，暂不修（2026-11-07）
+
+- [ ] [Fix] 快捷键冲突检测区分修饰键顺序（`ctrl+alt+x` 与 `alt+ctrl+x` 是同一物理键，却会被双双注册）
+  - 详情：[docs/issues/20261110-025156-shortcut-modifier-order-clash.md](issues/20261110-025156-shortcut-modifier-order-clash.md)
+  - 调研报告：[docs/reports/20261203-081327-pi-keybinding-duplicate-shortcuts.md](reports/20261203-081327-pi-keybinding-duplicate-shortcuts.md)
+  - 状态：⏸ 已知，暂不修（2026-11-10 登记；2026-12-03 修复实现已整体废弃并搁置，计划见 [docs/plan/20261110-025747-shortcut-modifier-order-clash.md](plan/20261110-025747-shortcut-modifier-order-clash.md)）
 
 ## 已完成
 
